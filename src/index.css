@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-success: #146C43;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #D1F2E1;
+  --color-on-success-container: #0B462B;
+  --color-warning: #9A5B00;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFEEDB;
+  --color-on-warning-container: #614000;
+
+  --color-light-primary: #5300B7;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #6D28D9;
+  --color-light-on-primary-container: #DAC5FF;
+  --color-light-secondary: #805600;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FEB63C;
+  --color-light-on-secondary-container: #6E4900;
+  --color-light-tertiary: #6B3000;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #8F4200;
+  --color-light-on-tertiary-container: #FFC19E;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #F9F9FA;
+  --color-light-on-background: #1A1C1D;
+  --color-light-surface: #F9F9FA;
+  --color-light-surface-dim: #D9DADB;
+  --color-light-surface-bright: #F9F9FA;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F3F3F4;
+  --color-light-surface-container: #EEEEEF;
+  --color-light-surface-container-high: #E8E8E9;
+  --color-light-surface-container-highest: #E2E2E3;
+  --color-light-on-surface: #1A1C1D;
+  --color-light-surface-variant: #E9DFF4;
+  --color-light-on-surface-variant: #4A4455;
+  --color-light-outline: #7B7486;
+  --color-light-outline-variant: #CCC3D7;
+  --color-light-inverse-surface: #2F3132;
+  --color-light-inverse-on-surface: #F0F1F2;
+  --color-light-inverse-primary: #D3BBFF;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

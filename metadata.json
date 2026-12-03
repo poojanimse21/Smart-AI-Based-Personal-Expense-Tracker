@@ -1,0 +1,6 @@
+{
+  "name": "RupeeLedger AI",
+  "description": "Smart AI-based personal expense tracker for India (INR) with local categorization, budgeting, forecasting, and multi-tenant isolation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
