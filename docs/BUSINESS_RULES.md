@@ -1,0 +1,14 @@
+# Business Rules
+
+- **BR-001 (Tenant Isolation):** Every user-owned read, update, and delete operation MUST scope by authenticated `req.auth.userId`. Accessing or mutating a foreign record ID returns `404 Not Found` (anti-enumeration).
+- **BR-002 (Role Separation):** `user` endpoints require `role === 'user'`; `admin` endpoints require `role === 'admin'`. Normal users cannot access admin routes, and admin overview endpoints must never return raw user transaction descriptions.
+- **BR-003 (Account Status Enforcement):** Suspended users (`status !== 'active'`) cannot authenticate or use active sessions; suspending a user immediately revokes all their active sessions and requires a mandatory reason (`>= 3` chars).
+- **BR-004 (Verified vs Scheduled Ledger):** Transactions dated after the current `Asia/Kolkata` (IST) calendar date are tagged `status = 'scheduled'` and excluded from posted dashboard totals, budget utilization, and reports until their IST date arrives.
+- **BR-005 (Idempotent Transaction Creation):** Repeated `POST /api/transactions` requests with the same `(user_id, Idempotency-Key)` return the existing record (`200 { transaction, deduplicated: true }`) without duplicating ledger entries.
+- **BR-006 (Budget Recalculation & Single-Fire Alerts):** Overall and category budget utilization reflect `posted` `expense` transactions in the target `YYYY-MM` period. Crossing `alertThresholdPct` or `100%` category limit emits at most one notification per `(user_id, dedup_key)` when `notif_budget_alerts = 1`.
+- **BR-007 (AI Guardrails & Provenance):** Local AI suggestions below confidence `0.65` return `isLowConfidence = true` and `suggestedCategory = null` (never force an uncertain category). User overrides set `ai_overridden = 1` while preserving `ai_suggested_category`, `ai_confidence`, and `ai_model_version`.
+- **BR-008 (Forecast Cold-Start Gate):** Expense forecasts require at least `3` distinct expense months and `8` posted expense transactions. Below that threshold, `eligible = false` and numeric estimate fields remain `null`.
+- **BR-009 (Anomaly Low-Data Gate):** Anomaly and saving recommendations require at least `4` expense transactions; low-data accounts receive an empty list (`[]`).
+- **BR-010 (Recurring Deduplication):** Posting a recurring template inserts one `posted` transaction on `next_due_date`, records `last_posted_date`, and advances `next_due_date` atomically; re-posting the same due date returns `409 Conflict`.
+- **BR-011 (Privacy Export & Deletion):** Non-demo users must re-authenticate with their current password before exporting JSON account data or permanently deleting their account. The shared demo workspace cannot be deleted.
+- **BR-012 (Admin Bootstrap Lock):** First-run admin passcode claim succeeds at most once when `ADMIN_PASSCODE` env is unset and `platform_config.admin_password_hash` is empty.

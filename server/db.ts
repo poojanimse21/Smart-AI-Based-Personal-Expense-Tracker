@@ -2,12 +2,14 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-const DB_PATH = path.resolve(process.cwd(), 'rupeeledger.db');
+const DB_PATH = process.env.DB_PATH?.trim() || path.resolve(process.cwd(), 'rupeeledger.db');
 
 export const db = new DatabaseSync(DB_PATH);
 
-// Enable WAL and foreign key enforcement
-db.exec('PRAGMA journal_mode = WAL;');
+// Enable WAL (for file-backed DBs) and foreign key enforcement
+if (DB_PATH !== ':memory:') {
+  db.exec('PRAGMA journal_mode = WAL;');
+}
 db.exec('PRAGMA foreign_keys = ON;');
 
 export function hashPassword(password: string): string {
@@ -58,6 +60,9 @@ export function initSchema(): void {
       created_at TEXT NOT NULL,
       FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
     );
+
+    CREATE INDEX IF NOT EXISTS idx_sessions_user_id ON sessions (user_id);
+    CREATE INDEX IF NOT EXISTS idx_sessions_expires_at ON sessions (expires_at);
 
     CREATE TABLE IF NOT EXISTS password_reset_tokens (
       id TEXT PRIMARY KEY,
