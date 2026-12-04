@@ -17,6 +17,10 @@ export async function createApp(options: { attachFrontend?: boolean } = {}): Pro
   app.use(express.json({ limit: '512kb' }));
   app.use(requestLogger);
 
+  app.get('/health', (_req, res) => {
+    res.json({ success: true, message: 'Backend is running' });
+  });
+
   app.use('/api', apiRouter);
   app.use(apiNotFoundHandler);
 

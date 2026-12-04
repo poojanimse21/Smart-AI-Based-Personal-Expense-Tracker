@@ -2,6 +2,14 @@
 let userToken: string | null = null;
 let adminToken: string | null = null;
 
+// In production the frontend is served from a separate origin (e.g. Vercel) while
+// the Express backend runs on Render. VITE_API_BASE_URL must be set at build time
+// to the Render backend URL (e.g. https://your-app.onrender.com).
+// In local dev the backend serves the frontend directly, so the base URL is empty
+// and relative paths resolve correctly.
+const API_BASE = (import.meta as unknown as { env: Record<string, string> }).env
+  ?.VITE_API_BASE_URL?.replace(/\/$/, '') ?? '';
+
 export function setUserToken(token: string | null): void {
   userToken = token;
 }
@@ -42,7 +50,8 @@ export async function apiRequest<T>(
     reqHeaders.set('Authorization', `Bearer ${adminToken}`);
   }
 
-  const response = await fetch(path, {
+  const url = path.startsWith('http') ? path : `${API_BASE}${path}`;
+  const response = await fetch(url, {
     ...rest,
     headers: reqHeaders,
   });
